@@ -354,3 +354,9 @@ footer .brand .orb{box-shadow:none}
 .menu-toggle .mbar{position:relative}
 .menu-toggle .mbar::before{position:absolute;left:0;top:-8px}
 .menu-toggle .mbar::after{position:absolute;left:0;top:8px}
+
+/* Direkt-Spende per Überweisung (Footer) */
+.bank{display:inline-block;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:18px 24px;max-width:460px}
+.bank-h{font-family:'Sora';font-weight:600;font-size:14px;color:#eef4f1;margin-bottom:12px}
+.bank-row{font-size:12px;color:#8fa39d;padding:5px 0;letter-spacing:.4px;text-transform:uppercase}
+.bank-row strong{display:block;color:#eef4f1;font-weight:600;font-size:15.5px;letter-spacing:.4px;text-transform:none;margin-top:2px}

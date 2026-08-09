@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chrisbicode.github.io/Malawi-Emergency-departement/sitemap.xml
