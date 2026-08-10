@@ -361,3 +361,20 @@ footer .fbottom{display:flex;justify-content:space-between;align-items:center;ga
 .bank-h{color:#eef4f1;font-weight:600;margin-bottom:6px;font-family:'Sora';font-size:13.5px}
 .bank strong{color:#cfe0d9;font-weight:600}
 @media(max-width:600px){ footer .fbottom{flex-direction:column;align-items:flex-start;gap:16px} }
+
+/* Konkrete Spendenziele (Plan) */
+.goals{display:grid;gap:16px;margin-top:20px}
+.goal-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow-sm)}
+.goal-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.goal-card h3{font-family:'Sora';font-size:19px;color:var(--ink);margin:0;max-width:40ch}
+.goal-price{flex:none;background:var(--grad-green);color:#fff;font-family:'Sora';font-weight:700;font-size:13.5px;padding:7px 15px;border-radius:999px;white-space:nowrap}
+.goal-card p{color:var(--muted);font-size:15.5px;line-height:1.6;margin:12px 0 0}
+.goal-card .why{font-size:14.5px;margin-top:8px}
+.goal-card .why strong{color:var(--ink);font-weight:600}
+.goal-more{margin-top:22px;background:#faf5ec;border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.goal-more h3{font-family:'Sora';font-size:18px;color:var(--ink);margin:0 0 14px}
+.goal-more ul{list-style:none;padding:0;margin:0}
+.goal-more li{position:relative;padding-left:24px;margin-bottom:10px;color:var(--muted);font-size:15px;line-height:1.55}
+.goal-more li strong{color:var(--ink);font-weight:600}
+.goal-more li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--sunset-soft)}
+.goal-more .note{margin-top:14px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
