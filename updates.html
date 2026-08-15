@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="sun.svg">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 <style>.nav svg{width:26px;height:26px}.eyebrow .dot{width:8px;height:8px}svg{max-width:100%}.subhero{align-items:flex-start}.subhero h1{margin-bottom:12px}@media(min-width:601px){.subhero .wrap{padding-top:90px}}</style>
 </head>
 <body>
@@ -144,6 +144,12 @@
 <script>
   const UPDATES = [
     {
+      datum: "15. August 2026",
+      titel: "Endlich Ordnung: die erste Aufräumaktion",
+      text: "Wir haben angefangen, die Notaufnahme zu sortieren. Neue Boxen, klare Beschriftungen – jedes Material bekommt seinen festen Platz, damit im Notfall keine Zeit mit Suchen verloren geht.",
+      bilder: ["update-org-1.jpg", "update-org-2.jpg", "update-org-3.jpg"]
+    },
+    {
       datum: "10. August 2026",
       titel: "Treffen mit Mindray",
       text: "Treffen mit der Firma Mindray, um die Anschaffung und Montage von Vitalmonitoren, Glukometern und weiteren Geräten zu besprechen.",
@@ -179,6 +185,7 @@
       if(u.titel){ html += '<h3>'+u.titel+'</h3>'; }
       if(u.text){ html += '<p>'+u.text+'</p>'; }
       if(u.bild){ html += '<img src="'+u.bild+'" alt="'+(u.titel||'Update')+'">'; }
+      if(u.bilder && u.bilder.length){ html += '<div class="tl-imgs">'; for(var j=0;j<u.bilder.length;j++){ html += '<img src="'+u.bilder[j]+'" alt="'+(u.titel||'Update')+'">'; } html += '</div>'; }
       html += '</div>';
     }
     tl.innerHTML = html;
