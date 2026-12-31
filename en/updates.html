@@ -27,10 +27,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="../sun.svg">
-<link rel="stylesheet" href="../style.css?v=13">
+<link rel="stylesheet" href="../style.css?v=14">
 <style>.nav svg{width:26px;height:26px}.eyebrow .dot{width:8px;height:8px}svg{max-width:100%}.subhero{align-items:flex-start}.subhero h1{margin-bottom:12px}@media(min-width:601px){.subhero .wrap{padding-top:90px}}</style>
 </head>
-<body>
+<body class="upd">
 
 <header class="site">
   <div class="wrap nav">
@@ -135,8 +135,31 @@
 <script>
   const UPDATES = [
     {
+      datum: "December 2026",
+      titel: "A new cabinet for the emergency department",
+      text: "To create an organised working environment in the often overcrowded emergency department, the carpenter at Queen Elizabeth Central Hospital has built a made-to-fit cabinet for the Resus 1 room. It was paid for with your donations – thank you!",
+      format: "hoch",
+      karussell: [
+        { bild: "../update-schrank-vorher.jpg", titel: "Before", text: "Until now, storage space for all the supplies was very limited.", ausschnitt: "70% 50%" },
+        { bild: "../update-schrank-1.jpg", titel: "After: the new cabinet", text: "Twelve drawers and three open compartments. Thanks to its wheels, it can also be moved.", ausschnitt: "50% 28%" },
+        { bild: "../update-schrank-2.jpg", titel: "All sorted", text: "The drawers are divided into compartments. The first ones are already filled, here with IV cannulas in different sizes.", ausschnitt: "50% 55%" }
+      ]
+    },
+    {
+      datum: "November 2026",
+      titel: "The monitors are here!",
+      text: "In early November the moment finally came: the monitors have arrived. They fully equip the Resus 1 room, so that critically ill patients can be monitored regularly. Your donations made this possible – thank you!",
+      karussell: [
+        { bild: "../update-monitore-1.jpg", titel: "The delivery", text: "Dr Kachitosi, senior physician in the emergency department, receives the monitors.", ausschnitt: "50% 20%" },
+        { bild: "../update-monitore-2.jpg", titel: "The installation", text: "The installation is a joint effort between the hospital and Mindray.", ausschnitt: "50% 30%" },
+        { bild: "../update-monitore-3.jpg", titel: "The wall mounts", text: "The monitors are mounted on the wall above each bed. The mounts are movable, so each monitor can be turned to the left or right as needed.", ausschnitt: "50% 30%" },
+        { bild: "../update-monitore-4.jpg", titel: "In their place", text: "By the afternoon, the monitors are up above the beds.", ausschnitt: "50% 50%" },
+        { bild: "../update-monitore-5.jpg", titel: "The team", text: "Done! Thank you to everyone who lent a hand – and to all of you following this project.", ausschnitt: "50% 60%" }
+      ]
+    },
+    {
       datum: "15 August 2026",
-      titel: "Getting organised: the first clear-out",
+      titel: "Sorting the emergency department together",
       text: "We've started sorting the emergency department. New boxes, clear labels – everything now has its place, so no time is lost searching when it matters most.",
       bilder: ["../update-org-1.jpg", "../update-org-2.jpg", "../update-org-3.jpg"]
     },
@@ -177,11 +200,16 @@
       if(u.text){ html += '<p>'+u.text+'</p>'; }
       if(u.bild){ html += '<img src="'+u.bild+'" alt="'+(u.titel||'Update')+'">'; }
       if(u.bilder && u.bilder.length){ html += '<div class="tl-imgs">'; for(var j=0;j<u.bilder.length;j++){ html += '<img src="'+u.bilder[j]+'" alt="'+(u.titel||'Update')+'">'; } html += '</div>'; }
+      if(u.karussell && u.karussell.length){
+        html += '<div class="kar'+(u.format==='hoch'?' kar-hoch':'')+'" role="group" aria-label="Photo story: '+u.titel+'"><div class="kar-track" tabindex="0">';
+        for(var k=0;k<u.karussell.length;k++){ var s = u.karussell[k]; html += '<figure class="kar-slide"><img src="'+s.bild+'" alt="'+s.titel+'" style="object-position:'+(s.ausschnitt||'50% 50%')+'"><figcaption><h4>'+s.titel+'</h4><p>'+s.text+'</p></figcaption></figure>'; }
+        html += '</div><div class="kar-nav"><button type="button" class="kar-btn" aria-label="Previous photo">←</button><span class="kar-count" aria-live="polite"></span><button type="button" class="kar-btn" aria-label="Next photo">→</button></div></div>';
+      }
       html += '</div>';
     }
     tl.innerHTML = html;
   })();
 </script>
-<script src="../script.js?v=12"></script>
+<script src="../script.js?v=13"></script>
 </body>
 </html>

@@ -31,3 +31,24 @@ document.addEventListener('DOMContentLoaded', function(){
     for(var i=0;i<blocks.length;i++){ io.observe(blocks[i]); }
   }
 });
+
+// ============ Karussell (Updates) ============
+document.addEventListener('DOMContentLoaded', function(){
+  var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  document.querySelectorAll('.kar').forEach(function(k){
+    var track = k.querySelector('.kar-track'), n = track.children.length;
+    var btns = k.querySelectorAll('.kar-btn'), count = k.querySelector('.kar-count');
+    function pos(){ return Math.round(track.scrollLeft / (track.clientWidth || 1)); }
+    function show(){ var p = pos(); count.textContent = (p+1)+' / '+n; btns[0].disabled = p<=0; btns[1].disabled = p>=n-1; }
+    function go(d){ track.scrollTo({ left:(pos()+d)*track.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); }
+    btns[0].addEventListener('click', function(){ go(-1); });
+    btns[1].addEventListener('click', function(){ go(1); });
+    track.addEventListener('keydown', function(e){
+      if(e.key==='ArrowRight'){ e.preventDefault(); go(1); }
+      if(e.key==='ArrowLeft'){ e.preventDefault(); go(-1); }
+    });
+    track.addEventListener('scroll', show, { passive:true });
+    window.addEventListener('resize', show);
+    show();
+  });
+});
